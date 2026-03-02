@@ -141,11 +141,15 @@ const Hero = () => {
                 <div ref={buttonsRef} className="flex flex-col sm:flex-row gap-4">
                     <button
                         ref={magneticButton}
+                        onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                         className="bg-noir text-parchment px-8 py-4 uppercase font-bold text-xs md:text-sm tracking-widest hover:bg-[#FF4F00] hover:text-noir transition-colors text-center"
                     >
                         Start Your Project
                     </button>
-                    <button className="border-2 border-noir text-noir px-8 py-4 uppercase font-bold text-xs md:text-sm tracking-widest hover:bg-noir hover:text-parchment transition-all text-center">
+                    <button
+                        onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                        className="border-2 border-noir text-noir px-8 py-4 uppercase font-bold text-xs md:text-sm tracking-widest hover:bg-noir hover:text-parchment transition-all text-center"
+                    >
                         View Our Work
                     </button>
                 </div>
