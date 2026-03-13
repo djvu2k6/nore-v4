@@ -118,7 +118,7 @@ const Projects = () => {
                         </button>
 
                         {/* Image Side */}
-                        <div className="w-full md:w-1/2 h-64 md:h-full relative overflow-hidden rounded-lg border-2 border-parchment/20">
+                        <div className="w-full md:w-1/2 h-56 min-h-[14rem] md:h-full relative overflow-hidden rounded-lg border-2 border-parchment/20">
                             <Image
                                 unoptimized
                                 src={projectList[selectedProject].imgSrc}
@@ -153,10 +153,10 @@ const Projects = () => {
                 )}
             </div>
 
-            {/* FLOATING HOVER PREVIEW (Only visible if no project selected) */}
+            {/* FLOATING HOVER PREVIEW (Desktop only — touch devices have no hover state) */}
             <div
                 ref={previewRef}
-                className={`fixed top-0 left-0 w-[300px] h-[200px] md:w-[450px] md:h-[300px] pointer-events-none z-50 opacity-0 scale-90 overflow-hidden rounded-sm shadow-2xl border-4 border-noir shadow-noir/40 will-change-transform ${selectedProject !== null ? 'invisible' : 'visible'}`}
+                className={`fixed top-0 left-0 w-[300px] h-[200px] md:w-[450px] md:h-[300px] pointer-events-none z-50 opacity-0 scale-90 overflow-hidden rounded-sm shadow-2xl border-4 border-noir shadow-noir/40 will-change-transform hidden md:block ${selectedProject !== null ? 'invisible' : 'visible'}`}
                 style={{ transform: 'translate(-50%, -50%)' }}
             >
                 {projectList.map((p, i) => (
